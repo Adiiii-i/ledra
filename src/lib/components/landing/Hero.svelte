@@ -103,8 +103,13 @@
 			}
 		}
 		updateMobileScale();
+		const ro = mobileFrameRef ? new ResizeObserver(updateMobileScale) : null;
+		if (ro && mobileFrameRef) ro.observe(mobileFrameRef);
 		window.addEventListener('resize', updateMobileScale);
-		return () => window.removeEventListener('resize', updateMobileScale);
+		return () => {
+			ro?.disconnect();
+			window.removeEventListener('resize', updateMobileScale);
+		};
 	});
 	let startWinRef: HTMLDivElement = $state(null!);
 	let startWinX = $state(60);

@@ -101,28 +101,28 @@
 	];
 </script>
 
-<section id="features" class="relative isolate overflow-hidden bg-black py-24">
+<section id="features" class="relative isolate overflow-hidden bg-black py-14 sm:py-24">
 	<div
 		class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)]"
 	></div>
 
-	<div class="relative z-10 mx-auto max-w-[90vw] px-6">
+	<div class="relative z-10 mx-auto max-w-7xl px-3.5 sm:px-6">
 		<div class="mx-auto max-w-3xl text-center">
 			<h2
-				class="text-4xl leading-[1.1] font-medium tracking-tight text-balance text-white sm:text-5xl"
+				class="text-3xl leading-[1.12] font-medium tracking-tight text-balance text-white sm:text-5xl"
 			>
 				Five pillars of accounting AI, one platform
 			</h2>
-			<p class="mx-auto mt-5 max-w-2xl text-base text-balance text-zinc-400">
+			<p class="mx-auto mt-3.5 max-w-2xl text-sm text-balance text-zinc-400 sm:mt-5 sm:text-base">
 				From data intake to secure client reporting — everything you need to run a modern CA firm.
 			</p>
 		</div>
 
-		<div class="mt-16 flex flex-col gap-16">
+		<div class="mt-10 flex flex-col gap-8 sm:mt-16 sm:gap-14">
 			{#each features as feature, i (feature.docName)}
 				<div class="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-black shadow-lg">
 					<div class="relative flex flex-col {i === 1 || i === 3 ? 'lg:flex-row-reverse' : 'lg:flex-row'}">
-						<div class="flex w-full flex-col justify-center gap-4 p-8 lg:w-4/12 lg:p-12">
+						<div class="flex w-full flex-col justify-center gap-3.5 p-5 sm:gap-4 sm:p-8 lg:w-4/12 lg:p-10">
 							<span
 								class="inline-block w-fit rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-400 uppercase"
 							>
@@ -169,7 +169,7 @@
 								</button>
 							{/if}
 						</div>
-						<div class="flex w-full items-center p-4 lg:w-8/12 lg:p-6">
+						<div class="flex w-full items-center px-3 pb-4 pt-1 sm:p-6 lg:w-8/12">
 							<SimplifiedEditor fileName={feature.docName} variant={feature.variant} />
 						</div>
 					</div>

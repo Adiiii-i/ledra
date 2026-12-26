@@ -22,9 +22,9 @@
 	];
 </script>
 
-<footer class="border-t border-white/10 py-16">
-	<div class="mx-auto max-w-6xl px-6">
-		<div class="grid gap-10 sm:grid-cols-2 md:grid-cols-5">
+<footer class="border-t border-white/10 py-10 sm:py-16">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
+		<div class="grid grid-cols-2 gap-8 md:grid-cols-5">
 			{#each cols as col}
 				<div>
 					<h4 class="text-sm font-semibold text-white">{col.title}</h4>

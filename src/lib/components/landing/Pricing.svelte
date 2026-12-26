@@ -30,15 +30,15 @@
 	];
 </script>
 
-<section id="pricing" class="border-t border-white/10 py-24">
-	<div class="mx-auto max-w-6xl px-6">
+<section id="pricing" class="border-t border-white/10 py-14 sm:py-24">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
 		<div class="mx-auto max-w-2xl text-center">
-			<h2 class="text-4xl font-medium tracking-tight text-white sm:text-5xl">Simple, transparent pricing</h2>
-			<p class="mt-4 text-lg text-zinc-400">Start free, scale as you grow. No hidden fees, no surprise bills.</p>
+			<h2 class="text-3xl font-medium tracking-tight text-white sm:text-5xl">Simple, transparent pricing</h2>
+			<p class="mt-3 text-sm text-zinc-400 sm:mt-4 sm:text-lg">Start free, scale as you grow. No hidden fees, no surprise bills.</p>
 		</div>
-		<div class="mt-16 grid gap-8 lg:grid-cols-3">
+		<div class="mt-10 grid gap-6 sm:mt-16 lg:grid-cols-3 lg:gap-8">
 			{#each plans as plan, i}
-				<div class="relative flex flex-col rounded-xl border {plan.featured ? 'border-violet-500/40 bg-zinc-900' : 'border-white/10 bg-black'} p-8">
+				<div class="relative flex flex-col rounded-xl border {plan.featured ? 'border-violet-500/40 bg-zinc-900' : 'border-white/10 bg-black'} p-6 sm:p-8">
 					{#if plan.featured}
 						<div class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-violet-500 px-4 py-0.5 text-xs font-medium text-white">Most popular</div>
 					{/if}

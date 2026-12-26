@@ -48,15 +48,15 @@
 	];
 </script>
 
-<section id="benefits" class="border-t border-white/10 py-24">
-	<div class="mx-auto max-w-6xl px-6">
+<section id="benefits" class="border-t border-white/10 py-14 sm:py-24">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6">
 		<div class="mx-auto max-w-2xl text-center">
-			<h2 class="text-4xl font-medium tracking-tight text-white sm:text-5xl">Everything you need to run a CA firm at scale</h2>
-			<p class="mt-4 text-lg text-zinc-400">From compliance to advisory, Ledra equips your firm with AI-powered tools that respect your workflow.</p>
+			<h2 class="text-3xl font-medium tracking-tight text-white sm:text-5xl">Everything you need to run a CA firm at scale</h2>
+			<p class="mt-3 text-sm text-zinc-400 sm:mt-4 sm:text-lg">From compliance to advisory, Ledra equips your firm with AI-powered tools that respect your workflow.</p>
 		</div>
-		<div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-10 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
 			{#each benefits as b}
-				<div class="group rounded-xl border border-white/10 bg-black p-6 transition hover:border-violet-500/30 hover:bg-zinc-900">
+				<div class="group rounded-xl border border-white/10 bg-black p-5 transition hover:border-violet-500/30 hover:bg-zinc-900 sm:p-6">
 					<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/10 text-violet-400 group-hover:bg-violet-500/20">
 						{@html b.icon}
 					</div>
