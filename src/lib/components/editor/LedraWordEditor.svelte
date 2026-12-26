@@ -402,11 +402,14 @@
 		try {
 			if (documentId && plainContent.trim().length > 20) {
 				// Refine existing saved document
-				previousContent = plainContent;
 				const res = await fetch(`/api/documents/${documentId}/refine`, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ instruction: combinedText, model: selectedModel })
+					body: JSON.stringify({
+						instruction: combinedText,
+						mode: selectedMode,
+						model: selectedModel
+					})
 				});
 				const payload = await res.json();
 				if (!res.ok) {
@@ -416,8 +419,17 @@
 					];
 					return;
 				}
-				setEditorFromText(payload.updatedContent);
-				showDiffOverlay = true;
+				const didModify =
+					payload.didModify !== false &&
+					Boolean(payload.updatedContent) &&
+					payload.updatedContent.trim() !== plainContent.trim();
+				if (didModify) {
+					previousContent = plainContent;
+					setEditorFromText(payload.updatedContent);
+					showDiffOverlay = true;
+				} else {
+					showDiffOverlay = false;
+				}
 				messages = [
 					...messages,
 					{
@@ -425,7 +437,7 @@
 						content: payload.changeSummary || 'Updated document.',
 						timestamp: Date.now(),
 						thoughtSteps: payload.thoughtSteps,
-						diffStats: payload.diffStats
+						diffStats: didModify ? payload.diffStats : undefined
 					}
 				];
 				saveState = 'saved';
