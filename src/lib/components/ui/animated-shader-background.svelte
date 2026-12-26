@@ -47,13 +47,23 @@
 
   $effect(() => {
     const container = containerEl;
+    if (!container) return;
+
+    // Skip heavy WebGL shader on phones / low-power / reduced-motion devices to keep scrolling 60fps
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    if (isMobile || prefersReduced) {
+      visible = true;
+      return;
+    }
+
     const w = container.clientWidth;
     const h = container.clientHeight;
     const scene = new Scene();
     const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
     renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
     container.appendChild(renderer.domElement);
 
     const material = new ShaderMaterial({
@@ -167,6 +177,12 @@
 
 <div
   bind:this={containerEl}
-  class="absolute inset-0 transition-opacity duration-1000 {visible ? 'opacity-100' : 'opacity-0'}"
+  class="absolute inset-0 overflow-hidden transition-opacity duration-1000 {visible ? 'opacity-100' : 'opacity-0'}"
   aria-hidden="true"
-></div>
+>
+  <!-- Zero-lag aurora fallback visible on mobile & reduced-motion -->
+  <div
+    class="absolute inset-0 md:hidden"
+    style="background: radial-gradient(80% 60% at 20% 25%, rgba(59,130,246,0.28) 0%, transparent 60%), radial-gradient(70% 55% at 80% 30%, rgba(139,92,246,0.24) 0%, transparent 65%), radial-gradient(65% 50% at 50% 65%, rgba(14,165,233,0.16) 0%, transparent 70%);"
+  ></div>
+</div>

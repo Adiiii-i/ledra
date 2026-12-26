@@ -7,10 +7,13 @@
 
 	onMount(() => {
 		if (!containerRef) return;
+		const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+		if (window.innerWidth < 768 || prefersReduced) return;
 
 		const scene = new THREE.Scene();
 		const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-		const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+		const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' });
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
 		renderer.setSize(window.innerWidth, window.innerHeight);
 		renderer.setClearColor(0x000000, 0);
 		containerRef.appendChild(renderer.domElement);

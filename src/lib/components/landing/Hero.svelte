@@ -83,6 +83,29 @@
 	});
 
 	let showStart = $state(true);
+	let isMobileHero = $state(false);
+	let mobileScale = $state(1);
+	let mobileFrameRef: HTMLDivElement | undefined = $state();
+
+	const DESKTOP_MOCKUP_W = 1200;
+	const DESKTOP_MOCKUP_H = 740;
+
+	$effect(() => {
+		function updateMobileScale() {
+			const w = window.innerWidth;
+			isMobileHero = w < 1024;
+			if (isMobileHero && mobileFrameRef) {
+				mobileScale = Math.min(1, mobileFrameRef.clientWidth / DESKTOP_MOCKUP_W);
+			} else if (isMobileHero) {
+				mobileScale = Math.min(1, (w - 24) / DESKTOP_MOCKUP_W);
+			} else {
+				mobileScale = 1;
+			}
+		}
+		updateMobileScale();
+		window.addEventListener('resize', updateMobileScale);
+		return () => window.removeEventListener('resize', updateMobileScale);
+	});
 	let startWinRef: HTMLDivElement = $state(null!);
 	let startWinX = $state(60);
 	let startWinY = $state(60);
@@ -154,53 +177,61 @@
 	});
 </script>
 
-<section class="relative isolate overflow-hidden pt-32 pb-24">
+<section class="relative isolate overflow-hidden pt-24 pb-12 sm:pt-32 sm:pb-24">
 	<div class="pointer-events-none absolute inset-0 z-0">
 		<div
 			class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.08),transparent_60%)]"
 		></div>
 	</div>
-	<div class="relative min-h-[500px] overflow-hidden md:min-h-[600px]">
+	<div class="relative min-h-[300px] overflow-hidden sm:min-h-[440px] md:min-h-[540px]">
 		<div class="pointer-events-none absolute inset-0 z-0">
 			<AnimatedShaderBackground />
 		</div>
-		<div class="relative z-10 mx-auto max-w-[90vw] px-6 text-center">
+		<div class="relative z-10 mx-auto max-w-[92vw] px-4 text-center sm:px-6">
 			<h1
-				class="text-5xl leading-[1.05] font-medium tracking-tight text-balance text-white sm:text-6xl md:text-7xl"
+				class="text-[2.2rem] leading-[1.08] font-medium tracking-tight text-balance text-white sm:text-6xl md:text-7xl"
 			>
-				The agent-native way to<br />handle tax compliance
+				The agent-native way to<br class="hidden sm:block" /> handle tax compliance
 			</h1>
-			<p class="mx-auto mt-6 max-w-2xl text-lg text-balance text-zinc-400">
+			<p class="mx-auto mt-4 max-w-2xl text-sm text-balance text-zinc-400 sm:mt-6 sm:text-lg">
 				Get Ledra and experience an agent-native workspace for modern CAs.
 			</p>
-			<div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+			<div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-10 sm:gap-3">
 				<a
 					href={hasAccess ? '/dashboard' : '/auth/login'}
-					class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-zinc-200"
+					class="inline-flex min-h-[42px] items-center justify-center rounded-md bg-white px-4 py-2 text-sm font-medium transition hover:bg-zinc-200 sm:min-h-[44px] sm:px-5 sm:py-2.5"
 					style="color: black;"
 				>
 					{hasAccess ? 'Open dashboard' : 'Try Ledra now'}
 				</a>
 				<a
 					href="/access"
-					class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
+					class="inline-flex min-h-[42px] items-center justify-center rounded-md border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10 sm:min-h-[44px] sm:px-5 sm:py-2.5"
 					>Use access code</a
 				>
 			</div>
 		</div>
 	</div>
 
+	<!-- Scaled-down laptop preview wrapper on mobile/tablet so it looks identical to desktop -->
+	<div bind:this={mobileFrameRef} class="mx-auto mt-6 w-[calc(100%-24px)] max-w-7xl lg:mt-20 lg:w-full">
+		<div
+			class="relative overflow-hidden rounded-xl border border-white/10 shadow-2xl lg:rounded-2xl"
+			style={isMobileHero ? `height:${Math.round(DESKTOP_MOCKUP_H * mobileScale)}px;` : 'min-height:85vh;'}
+		>
 		<div
 			bind:this={outerRef}
-			class="relative mx-auto mt-128 max-w-7xl overflow-hidden rounded-2xl border border-white/10 shadow-2xl"
-			style="min-height:85vh;"
+			class="relative overflow-hidden"
+			style={isMobileHero
+				? `width:${DESKTOP_MOCKUP_W}px; height:${DESKTOP_MOCKUP_H}px; transform:scale(${mobileScale}); transform-origin:top left;`
+				: 'min-height:85vh;'}
 		>
 			<div
 				class="absolute inset-0 bg-cover bg-center bg-no-repeat"
 				style="background-image:url('/museum-of-new-zealand-te-papa-tongarewa-KHHgCEN_HAw-unsplash.jpg');"
 			></div>
 			<div class="absolute inset-0 bg-black/80"></div>
-			<div class="relative flex min-h-[85vh] items-center justify-center p-6 md:p-10">
+			<div class="relative flex items-center justify-center p-6 md:p-10 {isMobileHero ? 'h-full' : 'min-h-[85vh]'}">
 			<div
 				bind:this={winRef}
 				onclick={onWpClick}
@@ -655,4 +686,6 @@
 				{/if}
 			</div>
 		</div>
+		</div>
+	</div>
 </section>
