@@ -9,6 +9,6 @@
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <div class="min-h-screen bg-black text-white">
-	<Nav user={data?.user} />
+	<Nav user={data?.user ?? null} accessGranted={data?.accessGranted ?? false} />
 	{@render children()}
 </div>

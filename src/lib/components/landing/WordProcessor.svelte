@@ -157,7 +157,7 @@
 		document.execCommand('fontSize', false, '7');
 		const fonts = editorRef.querySelectorAll('font[size="7"]');
 		if (fonts.length > 0) {
-			const ft = fonts[fonts.length - 1];
+			const ft = fonts[fonts.length - 1] as HTMLElement;
 			ft.removeAttribute('size');
 			ft.style.fontSize = el.value + 'px';
 		}

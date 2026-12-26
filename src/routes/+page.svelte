@@ -14,12 +14,12 @@
 	<title>Ledra — The agent-native accounting workspace</title>
 </svelte:head>
 
-<Hero user={data.user} />
+<Hero user={data.user} accessGranted={data.accessGranted} />
 
 <FeaturesCard />
 
 <Benefits />
 <Pricing />
 
-<FinalCta user={data.user} />
+<FinalCta user={data.user} accessGranted={data.accessGranted} />
 <Footer />

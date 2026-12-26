@@ -2,6 +2,7 @@
   import { Scene, OrthographicCamera, WebGLRenderer, ShaderMaterial, PlaneGeometry, Mesh, Vector2 } from 'three';
 
   let containerEl: HTMLDivElement;
+  
   let visible = $state(false);
   let inView = $state(false);
 

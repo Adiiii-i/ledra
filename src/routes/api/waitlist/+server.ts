@@ -18,9 +18,12 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		return json({ success: true });
 	} catch (error: any) {
-		// Postgres unique constraint violation
-		if (error.code === '23505') { 
-			// We can consider this a success since they are already on the list
+		// Unique constraint violation (SQLite / Postgres)
+		if (
+			error?.code === '23505' ||
+			error?.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+			String(error?.message || '').includes('UNIQUE constraint failed')
+		) {
 			return json({ success: true, message: 'Already on the waitlist' });
 		}
 		

@@ -7,9 +7,9 @@
 
 	function handleEnhance() {
 		submitting = true;
-		return async ({ update }) => {
+		return async ({ update }: { update: () => Promise<void> }) => {
 			submitting = false;
-			update();
+			await update();
 		};
 	}
 </script>

@@ -7,6 +7,20 @@ declare global {
 		interface Locals {
 			user?: User;
 			session?: Session;
+			accessGranted: boolean;
+			guestId?: string;
+			ownerKey?: string;
+			firmId?: string;
+			firmName?: string;
+			firmRole?: 'partner' | 'manager' | 'article';
+			firmLetterhead?: {
+				name: string;
+				frn: string | null;
+				address: string | null;
+				partnerName: string | null;
+				membershipNo: string | null;
+				tagline: string | null;
+			};
 		}
 
 		// interface Error {}

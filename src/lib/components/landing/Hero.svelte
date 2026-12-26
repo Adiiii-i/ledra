@@ -1,7 +1,11 @@
 <script lang="ts">
 	import WordProcessor from './WordProcessor.svelte';
 	import AnimatedShaderBackground from '$lib/components/ui/animated-shader-background.svelte';
-	let { user }: { user: import('better-auth/types').User | null } = $props();
+	let {
+		user,
+		accessGranted = false
+	}: { user: import('better-auth/types').User | null; accessGranted?: boolean } = $props();
+	let hasAccess = $derived(Boolean(user || accessGranted));
 
 	let outerRef: HTMLDivElement;
 	let winRef: HTMLDivElement;
@@ -42,6 +46,7 @@
 	$effect(() => {
 		if (!isDragging || !dragStartWinRect || !dragStartOuterRect) return;
 		function onMove(e: PointerEvent) {
+			if (!dragStartWinRect || !dragStartOuterRect) return;
 			const outerRect = outerRef.getBoundingClientRect();
 			const dx = e.clientX - dragStartMouseX;
 			const dy = e.clientY - dragStartMouseY;
@@ -112,6 +117,7 @@
 	$effect(() => {
 		if (!isStartDragging || !startDragRect) return;
 		function onMove(e: PointerEvent) {
+			if (!startDragRect) return;
 			const pRect = startWinRef.parentElement!.getBoundingClientRect();
 			const dx = e.clientX - startDragMouseX;
 			const dy = e.clientY - startDragMouseY;
@@ -169,16 +175,16 @@
 			</p>
 			<div class="mt-10 flex flex-wrap items-center justify-center gap-3">
 				<a
-					href={user ? '/dashboard' : '/join-waitlist'}
+					href={hasAccess ? '/dashboard' : '/auth/login'}
 					class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-white px-5 py-2.5 text-sm font-medium transition hover:bg-zinc-200"
 					style="color: black;"
 				>
-					{user ? 'Open dashboard' : 'Try Ledra now'}
+					{hasAccess ? 'Open dashboard' : 'Try Ledra now'}
 				</a>
 				<a
-					href="/join-waitlist"
+					href="/access"
 					class="inline-flex min-h-[44px] items-center justify-center rounded-md border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
-					>Request a demo</a
+					>Use access code</a
 				>
 			</div>
 		</div>

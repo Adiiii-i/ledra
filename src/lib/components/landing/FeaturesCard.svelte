@@ -9,6 +9,7 @@
 		benefits: string[];
 		cta: string;
 		variant: string;
+		href?: string;
 	};
 
 	const features: FeatureCard[] = [
@@ -26,7 +27,8 @@
 				'JSON Output Ready'
 			],
 			cta: 'Draft a return',
-			variant: 'intake'
+			variant: 'intake',
+			href: '/draft-gst'
 		},
 		{
 			title: 'ITD Notice Replies',
@@ -42,7 +44,8 @@
 				'Legal Case Law Integration'
 			],
 			cta: 'Draft a reply',
-			variant: 'drafting'
+			variant: 'drafting',
+			href: '/draft-reply'
 		},
 		{
 			title: 'Tax Audit Reports (Form 3CD)',
@@ -58,7 +61,8 @@
 				'Automated Annexures'
 			],
 			cta: 'Generate report',
-			variant: 'editing'
+			variant: 'editing',
+			href: '/draft-audit'
 		},
 		{
 			title: 'TDS Returns & Payroll',
@@ -74,7 +78,8 @@
 				'Text File Generation'
 			],
 			cta: 'Process TDS',
-			variant: 'compliance'
+			variant: 'compliance',
+			href: '/draft-tds'
 		},
 		{
 			title: 'Client MIS & Memos',
@@ -90,7 +95,8 @@
 				'Client-Ready PDFs'
 			],
 			cta: 'Create a memo',
-			variant: 'security'
+			variant: 'security',
+			href: '/draft-mis'
 		}
 	];
 </script>
@@ -147,8 +153,8 @@
 									</li>
 								{/each}
 							</ul>
-							{#if feature.title === 'ITD Notice Replies'}
-								<a href="/draft-reply" class="mt-2 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-medium text-black transition hover:bg-zinc-200" style="color: black;">
+							{#if feature.href}
+								<a href={feature.href} class="mt-2 inline-flex min-h-[44px] w-fit items-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-medium text-black transition hover:bg-zinc-200" style="color: black;">
 									{feature.cta}
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
 										<path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.19l-3.97-3.97a.75.75 0 1 1 1.06-1.06l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 1 1-1.06-1.06l3.97-3.97H3.75A.75.75 0 0 1 3 10Z" clip-rule="evenodd" />

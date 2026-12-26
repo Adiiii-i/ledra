@@ -20,22 +20,22 @@
 			</div>
 
 			<!-- Card 2 -->
-			<div use:reveal={{ delay: 100 }} class="bg-surface-overlay border border-border rounded-xl p-6 hover:border-indigo-500/50 transition-colors group">
+			<a href="/draft-reply" use:reveal={{ delay: 100 }} class="block bg-surface-overlay border border-border rounded-xl p-6 hover:border-indigo-500/50 transition-colors group">
 				<div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-indigo-500/20 transition-colors">
 					<svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
 				</div>
 				<h3 class="text-xl font-semibold text-white mb-2">Notice Reply</h3>
 				<p class="text-gray-400 text-sm leading-relaxed">Reads IT/GST department notices, drafts reply letters with accurate legal citations.</p>
-			</div>
+			</a>
 
 			<!-- Card 3 -->
-			<div use:reveal={{ delay: 200 }} class="bg-surface-overlay border border-border rounded-xl p-6 hover:border-indigo-500/50 transition-colors group">
+			<a href="/draft-audit" use:reveal={{ delay: 200 }} class="block bg-surface-overlay border border-border rounded-xl p-6 hover:border-indigo-500/50 transition-colors group">
 				<div class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-indigo-500/20 transition-colors">
 					<svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
 				</div>
 				<h3 class="text-xl font-semibold text-white mb-2">Audit Reports</h3>
 				<p class="text-gray-400 text-sm leading-relaxed">Reads P&L and Balance Sheet, seamlessly drafts Form 3CD tax audit reports.</p>
-			</div>
+			</a>
 
 			<!-- Card 4 -->
 			<div use:reveal={{ delay: 0 }} class="bg-surface-overlay border border-border rounded-xl p-6 hover:border-indigo-500/50 transition-colors group lg:col-start-2">

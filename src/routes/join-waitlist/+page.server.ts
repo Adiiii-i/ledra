@@ -18,8 +18,11 @@ export const actions: Actions = {
 		try {
 			await db.insert(waitlist).values({ name, email, phone });
 		} catch (e: any) {
-			if (e.code === '23505') {
-				// PostgreSQL unique constraint violation error code
+			if (
+				e?.code === '23505' ||
+				e?.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+				String(e?.message || '').includes('UNIQUE constraint failed')
+			) {
 				return { success: true, email };
 			}
 			return fail(500, { message: 'Failed to join waitlist', email, name, phone });
