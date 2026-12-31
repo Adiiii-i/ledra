@@ -8,10 +8,17 @@ import { eq } from 'drizzle-orm';
 export const ACCESS_COOKIE_NAME = 'ledra_access';
 
 function getSigningSecret(): string {
-	return env.BETTER_AUTH_SECRET || 'ledra-dev-secret-change-in-production';
+	if (env.BETTER_AUTH_SECRET) return env.BETTER_AUTH_SECRET;
+	if (process.env.NODE_ENV === 'production') {
+		throw new Error('BETTER_AUTH_SECRET must be set in production');
+	}
+	return 'ledra-dev-secret-change-in-production';
 }
 
 function getAllowedCodes(): string[] {
+	if (!env.LEDRA_ACCESS_CODE && process.env.NODE_ENV === 'production') {
+		return [];
+	}
 	const raw = env.LEDRA_ACCESS_CODE || 'LEDRA-CA-2026';
 	return raw
 		.split(',')

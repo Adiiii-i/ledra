@@ -7,7 +7,8 @@ const PAN_RE = /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g;
 const GSTIN_RE = /\b[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/g;
 const TAN_RE = /\b[A-Z]{4}[0-9]{5}[A-Z]\b/g;
 const EMAIL_RE = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g;
-const PHONE_RE = /(?:\+91[\s-]?)?[6-9][0-9]{9}\b/g;
+// Prevent matching trailing 10 digits of longer account/invoice reference numbers
+const PHONE_RE = /(?<![0-9A-Za-z])(?:\+91[\s-]?)?[6-9][0-9]{9}(?![0-9])/g;
 
 /**
  * Masks sensitive client identifiers (Client Name, GSTIN, PAN, TAN, Email, Phone)
@@ -38,9 +39,15 @@ export function maskPii(
 	masked = masked.replace(EMAIL_RE, (m) => register('EMAIL', m));
 	masked = masked.replace(PHONE_RE, (m) => register('PHONE', m));
 
-	for (const rawName of knownNames) {
-		const name = rawName?.trim();
-		if (!name || name.length < 3) continue;
+	const sortedNames = Array.from(
+		new Set(
+			knownNames
+				.map((n) => n?.trim() ?? '')
+				.filter((n) => n.length >= 3)
+		)
+	).sort((a, b) => b.length - a.length);
+
+	for (const name of sortedNames) {
 		const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 		const re = new RegExp(escaped, 'gi');
 		if (re.test(masked)) {
